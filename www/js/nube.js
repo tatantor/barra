@@ -7,7 +7,7 @@ const MSU = 'https://login.microsoftonline.com/common/oauth2/v2.0/', KT = 'barra
 const leer = () => { try { return JSON.parse(localStorage.getItem(KT)); } catch { return null; } };
 const poner = t => { try { t ? localStorage.setItem(KT, JSON.stringify(t)) : localStorage.removeItem(KT); } catch {} };
 const vence = s => Date.now() + ((+s || 3600) - 120) * 1000;
-const falta = p => new Error(`El acceso con ${p === 'google' ? 'Google' : 'Microsoft'} aún no está activado. Falta poner el identificador en config.js (LEEME.md, paso 3).`);
+const falta = p => new Error(`El acceso con ${p === 'google' ? 'Google' : 'Microsoft'} todavía no está activado. Por ahora toca Usar sin cuenta: después podrás conectar tu cuenta en Ajustes sin perder nada.`);
 const listo = p => p === 'google' ? !!(N() ? N().plataforma === 'ios' ? C.google.ios : C.google.web : C.google.web) : !!C.microsoft.id;
 const pedir = async (url, tok, op = {}) => {
   const r = await fetch(url, { ...op, headers: { Authorization: 'Bearer ' + tok, ...op.headers } });
