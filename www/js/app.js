@@ -403,11 +403,11 @@ function ejemplo() {
 }
 
 /* ---------- Arranque ---------- */
-fotos = await Alm.fotos().catch(() => []);
+Alm.fotos().then(l => { fotos = l; if (l.length && S.listo && tab === 'prog') pintar(); }).catch(() => {});
 if (S.hist.length && !S.ganados.length) { Rt.revisar(S); Alm.guardar(S); }
 if (!N && !DEMO) try { const c = await Nube.regreso(); if (c) { S.cuenta = c; trasEntrar(); } } catch (e) { setTimeout(() => avisar(e.message), 300); }
 pintar();
 if (N) { await iniNat().catch(e => console.warn(e)); programar(); } else if (!DEMO && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (S.cuenta) sync(false);
 let ultDia = hoy(); document.addEventListener('visibilitychange', () => { if (document.hidden) return; revisar(); programar(); if (sesion.open) navigator.wakeLock?.request('screen').then(w => vig = w).catch(() => {}); if (hoy() !== ultDia) { ultDia = hoy(); P.limpiar(); if (S.listo) pintar(); } });
-})();
+})().catch(e => { document.querySelector('#vista').innerHTML = '<section class="sec"><h1>No se pudo abrir Barra</h1><p>Cierra la app y vuelve a abrirla. Si sigue igual, envía este mensaje:</p><p id="fallo"></p></section>'; document.querySelector('#fallo').textContent = e && (e.message || e); console.error(e); });

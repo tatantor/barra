@@ -1,6 +1,6 @@
 // Guarda la app completa en el teléfono para abrirla sin internet.
 // Al publicar cambios, sube el número de VERSION.
-const VERSION = 'barra-2';
+const VERSION = 'barra-3';
 const ARCHIVOS = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'fonts/archivo.woff2', 'icons/icono-180.png', 'icons/icono-192.png', 'icons/icono-512.png',
   ...['config', 'nativo', 'figura', 'datos', 'plan', 'retos', 'almacen', 'nube', 'app'].map(f => `js/${f}.js`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));

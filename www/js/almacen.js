@@ -13,14 +13,16 @@ let bd; const abrir = () => bd ||= new Promise((ok, no) => {
   r.onupgradeneeded = () => { r.result.createObjectStore('fotos', { keyPath: 'id' }); r.result.createObjectStore('kv'); };
   r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
 });
+// Algunos navegadores dejan la base sin responder: no se espera más de ms
+const plazo = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('El almacenamiento no responde')), ms))]);
 const tx = async (s, modo, fn) => { const d = await abrir(); return new Promise((ok, no) => { const t = d.transaction(s, modo), q = fn(t.objectStore(s)); t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error); }); };
 const unir = o => { const r = structuredClone(BASE); for (const k in o) r[k] = o[k] && typeof o[k] === 'object' && !Array.isArray(o[k]) && BASE[k] && typeof BASE[k] === 'object' ? { ...r[k], ...o[k] } : o[k]; return r; };
 window.Alm = {
   BASE, unir,
   async cargar() {
     let o = null; try { o = JSON.parse(localStorage.getItem(K)); } catch {}
-    if (!o) try { o = await tx('kv', 'readonly', s => s.get(K)); } catch {}
-    navigator.storage?.persist?.().catch(() => {});
+    if (!o) try { o = await plazo(tx('kv', 'readonly', s => s.get(K)), 1500); } catch {}
+    try { navigator.storage?.persist?.()?.catch?.(() => {}); } catch {}
     return unir(o || {});
   },
   guardar(S) {
