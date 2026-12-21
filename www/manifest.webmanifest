@@ -1,0 +1,2 @@
+{"name":"Barra, calistenia a tu horario","short_name":"Barra","lang":"es","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#262c32","theme_color":"#262c32","categories":["fitness","health"],
+"icons":[{"src":"icons/icono-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icono-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/icono-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

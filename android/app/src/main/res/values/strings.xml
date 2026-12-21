@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Barra</string>
+    <string name="title_activity_main">Barra</string>
+    <string name="package_name">co.barra.calistenia</string>
+    <string name="custom_url_scheme">co.barra.calistenia</string>
+</resources>

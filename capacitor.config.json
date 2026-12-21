@@ -1,0 +1,10 @@
+{
+  "appId": "co.barra.calistenia",
+  "appName": "Barra",
+  "webDir": "www",
+  "backgroundColor": "#262c32",
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_barra", "iconColor": "#D0281F" },
+    "SocialLogin": { "providers": { "google": true, "facebook": false, "apple": false, "twitter": false } }
+  }
+}

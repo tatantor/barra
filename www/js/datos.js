@@ -1,0 +1,71 @@
+// Ejercicios, progresiones y consejos. Para agregar uno: copia una línea y cambia el texto.
+// u: 'rep' o 'seg'. min/max: rango de trabajo. eq: equipo necesario.
+window.EJ = [
+ ['pared','Flexión en pared','empuje','rep',10,20,'','Manos en la pared a la altura del pecho, un paso atrás.|Cuerpo recto de talones a cabeza.|Dobla los codos hasta acercar la cara y empuja.','Sacar la cadera hacia atrás.'],
+ ['inclinada','Flexión inclinada','empuje','rep',8,15,'silla','Manos en el borde de una silla firme contra la pared.|Baja el pecho hacia el borde.|Empuja sin perder la línea del cuerpo.','Usar una silla que se desliza.'],
+ ['rodillas','Flexión de rodillas','empuje','rep',8,15,'','Rodillas en el piso, manos bajo los hombros.|Línea recta de rodillas a cabeza.|Baja hasta casi tocar el piso.','Bajar solo la cabeza en vez del pecho.'],
+ ['flexion','Flexión','empuje','rep',6,15,'','Manos bajo los hombros, abdomen y glúteos firmes.|Baja con los codos a unos 45° del cuerpo.|Pecho cerca del piso y vuelve a estirar los brazos.','Dejar caer la cadera.'],
+ ['diamante','Flexión diamante','empuje','rep',5,12,'','Junta las manos bajo el pecho formando un rombo.|Baja con los codos pegados al cuerpo.|Sube hasta estirar los brazos.','Abrir los codos hacia los lados.'],
+ ['declinada','Flexión declinada','empuje','rep',6,15,'silla','Pies sobre una silla firme, manos en el piso.|Mantén el abdomen apretado.|Baja controlado y empuja.','Arquear la espalda baja.'],
+ ['fondosilla','Fondos en silla','hombro','rep',8,15,'silla','Manos en el borde de la silla, cadera por delante.|Dobla los codos hasta unos 90°.|Empuja sin encoger los hombros.','Bajar de más y forzar el hombro.'],
+ ['pica','Flexión pica','hombro','rep',5,12,'','Cadera arriba, cuerpo en V invertida.|Lleva la cabeza hacia el piso, adelante de las manos.|Empuja hasta estirar los brazos.','Convertirla en una flexión normal bajando la cadera.'],
+ ['paralelas','Fondos en paralelas','hombro','rep',5,12,'barra','Sostente con los brazos estirados.|Baja hasta que el codo llegue a unos 90°.|Sube sin balancearte.','Dejar los hombros pegados a las orejas.'],
+ ['pino','Flexión de pino en pared','hombro','rep',3,8,'','Sube a parada de manos con los talones en la pared.|Baja la cabeza despacio hacia un cojín.|Empuja hasta estirar los brazos.','Intentarla sin dominar antes la flexión pica.'],
+ ['superman','Superman','suelo','rep',10,15,'','Boca abajo, brazos al frente.|Levanta brazos, pecho y piernas a la vez.|Sostén un segundo y baja lento.','Levantar la cabeza doblando el cuello.'],
+ ['remo','Remo bajo mesa','suelo','rep',6,12,'silla','Acuéstate bajo una mesa pesada y agarra el borde.|Cuerpo recto, talones en el piso.|Lleva el pecho hacia el borde y baja lento.','Usar una mesa liviana: prueba antes que no se voltee.'],
+ ['remopies','Remo con pies elevados','suelo','rep',6,12,'silla','Igual que el remo bajo mesa, con los talones en una silla.|Aprieta los omoplatos al subir.|Baja en tres segundos.','Dejar caer la cadera.'],
+ ['colgado','Colgado activo','barra','seg',15,40,'barra','Cuélgate con las manos al ancho de los hombros.|Baja los hombros lejos de las orejas.|Respira y sostén.','Quedarse colgado sin activar la espalda.'],
+ ['negativa','Dominada negativa','barra','rep',3,6,'barra','Sube con ayuda de un banco o un salto.|Baja en cinco segundos.|Apoya los pies y repite.','Soltarse al final de la bajada.'],
+ ['supina','Dominada supina','barra','rep',3,8,'barra','Palmas hacia ti, manos al ancho de los hombros.|Lleva los codos a las costillas.|Barbilla sobre la barra y baja completo.','Balancear las piernas.'],
+ ['dominada','Dominada','barra','rep',4,10,'barra','Palmas hacia el frente.|Empieza bajando los hombros y luego jala.|Barbilla sobre la barra y baja completo.','Hacer medio recorrido para sumar repeticiones.'],
+ ['dominadaL','Dominada en L','barra','rep',3,8,'barra','Piernas estiradas al frente, a la altura de la cadera.|Jala sin perder la L.|Baja en dos o tres segundos.','Dejar caer las piernas al subir.'],
+ ['asilla','Sentadilla a la silla','pierna','rep',10,20,'silla','De espaldas a la silla, pies al ancho de los hombros.|Lleva la cadera atrás hasta rozar el asiento.|Sube empujando el piso con todo el pie.','Dejarse caer en la silla.'],
+ ['sentadilla','Sentadilla','pierna','rep',12,25,'','Pies al ancho de los hombros, puntas un poco afuera.|Baja con el pecho alto.|Rodillas en la dirección de los pies.','Levantar los talones.'],
+ ['zancada','Zancada','pierna','rep',8,15,'','Un paso largo adelante.|Baja la rodilla de atrás cerca del piso.|Repeticiones por cada pierna.','Dar un paso muy corto.'],
+ ['bulgara','Sentadilla búlgara','pierna','rep',6,12,'silla','Empeine de atrás sobre la silla.|Baja recto, con el peso en la pierna de adelante.|Repeticiones por cada pierna.','Empujar con la pierna de atrás.'],
+ ['cajonuna','Sentadilla a una pierna con silla','pierna','rep',5,10,'silla','De pie sobre una pierna, la otra al frente.|Siéntate despacio y levántate con la misma pierna.|Repeticiones por cada pierna.','Dejar que la rodilla se vaya hacia adentro.'],
+ ['pistol','Pistol squat','pierna','rep',3,8,'','Una pierna estirada al frente.|Baja completo con el talón apoyado.|Sube sin tocar el piso con la otra pierna.','Forzarla sin tener movilidad de tobillo.'],
+ ['puente','Puente de glúteo','cadera','rep',12,20,'','Acostado, talones cerca de la cadera.|Sube la cadera apretando glúteos.|Sostén un segundo arriba.','Subir arqueando la espalda.'],
+ ['puenteuna','Puente a una pierna','cadera','rep',8,15,'','Igual que el puente, con una pierna estirada.|Cadera nivelada todo el tiempo.|Repeticiones por cada pierna.','Dejar caer un lado de la cadera.'],
+ ['plancharod','Plancha de rodillas','core','seg',20,40,'','Antebrazos y rodillas en el piso.|Línea recta de rodillas a hombros.|Respira sin soltar el abdomen.','Aguantar la respiración.'],
+ ['plancha','Plancha','core','seg',20,60,'','Codos bajo los hombros.|Aprieta glúteos y abdomen.|Mira al piso, cuello largo.','Subir demasiado la cadera.'],
+ ['piernastumbado','Elevación de piernas','core','rep',8,15,'','Espalda baja pegada al piso.|Sube las piernas juntas hasta la vertical.|Baja solo hasta donde no se despegue la espalda.','Bajar rápido y arquear la espalda.'],
+ ['hollow','Hollow hold','core','seg',15,40,'','Boca arriba, brazos atrás y piernas estiradas.|Despega hombros y talones.|Espalda baja contra el piso.','Dejar un hueco bajo la espalda.'],
+ ['lsit','L-sit','core','seg',5,20,'','Manos en el piso o en dos apoyos firmes.|Empuja y despega la cadera.|Piernas estiradas al frente.','Encoger los hombros.'],
+ ['marcha','Marcha en el sitio','movilidad','seg',40,60,'','Sube las rodillas alternando.|Acompaña con los brazos.|Ve aumentando el ritmo.','Empezar demasiado rápido.'],
+ ['estirar','Brazos arriba','movilidad','seg',20,40,'','De pie, sube los brazos al tomar aire.|Estírate hacia el techo.|Baja soltando el aire.','Arquear la espalda baja.'],
+ ['perro','Perro boca abajo','movilidad','seg',20,40,'','Cadera arriba, manos y pies en el piso.|Empuja el piso con las manos.|Alterna el peso entre los talones.','Redondear la espalda por estirar las rodillas.'],
+ ['flexor','Estiramiento de cadera','movilidad','seg',20,40,'','Zancada larga, brazos arriba.|Lleva la cadera hacia adelante.|Cambia de pierna a la mitad.','Inclinar el tronco hacia adelante.'],
+ ['profunda','Sentadilla sostenida','movilidad','seg',20,45,'','Baja a una sentadilla profunda y cómoda.|Codos por dentro de las rodillas.|Espalda larga y respira.','Forzar si hay dolor de rodilla.']
+].map(e => ({id:e[0],nom:e[1],pat:e[2],u:e[3],min:e[4],max:e[5],eq:e[6],pasos:e[7].split('|'),error:e[8]}));
+window.EJID = Object.fromEntries(EJ.map(e => [e.id, e]));
+window.PATRON = {empuje:'Empuje',hombro:'Hombros y tríceps',suelo:'Espalda sin barra',barra:'Espalda en barra',pierna:'Piernas',cadera:'Glúteos',core:'Abdomen',movilidad:'Movilidad'};
+window.PAUSA = ['estirar','sentadilla','flexor','pared'];
+window.CONSEJOS = [
+ ['trabajo','Entrena antes de abrir el correo','Si tu jornada empieza temprano, una sesión corta en la mañana no compite con reuniones ni imprevistos.'],
+ ['trabajo','Levántate entre bloques','Si pasas horas sentado, ponte de pie cada una o dos horas. Dos minutos de sentadillas y brazos arriba cuentan.'],
+ ['trabajo','Quince minutos valen','En un día pesado haz la sesión corta en lugar de cancelar. Mantener la costumbre pesa más que una sesión perfecta.'],
+ ['trabajo','Deja la ropa lista','Prepara desde la noche lo que vas a usar. Una decisión menos cuando suena la alarma.'],
+ ['trabajo','Si trabajas de pie o cargando','Baja una serie en piernas los días de más esfuerzo físico. El trabajo también cansa.'],
+ ['estudio','Muévete entre temas','Usa la pausa entre dos temas para una serie. Vuelves a sentarte con la cabeza más despejada.'],
+ ['estudio','Semana de exámenes','Marca los exámenes en el calendario: la app acorta la sesión de ese día y la del día anterior.'],
+ ['estudio','No cambies sueño por ejercicio','Si estudiaste hasta tarde, duerme y mueve la sesión. Entrenar con muy poco sueño rinde menos.'],
+ ['estudio','Entrena entre clases','Un hueco de 45 minutos alcanza para la sesión corta, agua y cambio de camiseta.'],
+ ['tecnica','Primero el recorrido, luego las repeticiones','Cinco dominadas completas te sirven más que diez a la mitad.'],
+ ['tecnica','Baja lento','Tarda dos o tres segundos en la bajada. Ganas fuerza y control sin agregar repeticiones.'],
+ ['tecnica','Deja una o dos en reserva','Termina casi todas las series sintiendo que podías hacer una o dos más. Así la técnica no se daña.'],
+ ['tecnica','Cuándo subir de nivel','Cuando completes el máximo del rango en todas las series, pasa a la siguiente variante. La app te avisa.'],
+ ['tecnica','Revisa antes de colgarte','Prueba que la barra, la mesa o la silla estén firmes antes de cargar tu peso.'],
+ ['descanso','El músculo crece descansando','Deja al menos un día entre sesiones que trabajen lo mismo.'],
+ ['descanso','Dolor no es lo mismo que cansancio','Las agujetas son normales. Un dolor agudo, en una articulación o que no se va, es motivo para parar y consultar.'],
+ ['descanso','Una semana más suave','Cada cinco a ocho semanas haz una con la mitad de las series. Vuelves con más ganas.'],
+ ['descanso','Cuida tu sueño','La mayoría de adultos necesita al menos siete horas. Es parte del entrenamiento.'],
+ ['comida','Agua a la mano','Toma agua durante el día y no solo al entrenar, sobre todo si hace calor.'],
+ ['comida','Proteína en cada comida','Huevos, lenteja, fríjol, pollo, pescado o lácteos ayudan a recuperar el músculo.'],
+ ['comida','Antes de entrenar','Si comiste fuerte, espera un par de horas. Si tienes hambre, una fruta media hora antes suele bastar.'],
+ ['constancia','Mide con fotos y con marcas','El espejo cambia lento. Una foto cada mes, con la misma luz y la misma postura, muestra lo que no notas a diario.'],
+ ['constancia','Si faltas un día','Sigue con la próxima sesión programada. No hace falta pagar la que perdiste.'],
+ ['constancia','Empieza fácil','Las dos primeras semanas deben sentirse cómodas. Tus tendones tardan más que tus músculos en adaptarse.']
+].map((c,i) => ({i, cat:c[0], tit:c[1], txt:c[2]}));
+window.CATCON = {todos:'Todos',trabajo:'Trabajo',estudio:'Estudio',tecnica:'Técnica',descanso:'Descanso',comida:'Alimentación',constancia:'Constancia'};
+window.TIPOEV = {examen:'Examen',entrega:'Entrega',turno:'Turno extra',reunion:'Reunión',viaje:'Viaje',salud:'Enfermedad o lesión',otro:'Otro'};
